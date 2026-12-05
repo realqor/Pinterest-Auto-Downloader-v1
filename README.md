@@ -1,98 +1,112 @@
-# Pinterest Downloader
+# Pinterest Menu
 
-Pinterest Downloader is a tool that allows users to download images from Pinterest links.
+Pinterest Menu is a desktop tool that lets you find and download Pinterest images from a simple interface. Describe a style or paste a Pinterest link, preview the images, pick the ones you like, and download them.
 
-The project consists of two complementary programs:
+Everything is in a single program: searching, downloading, session management and settings.
 
-- **Pinterest Downloader**: retrieves and downloads images available from a Pinterest link.
-- **Pinterest Session Manager**: manages the Pinterest session used by the downloader.
+## Features
 
-## How It Works
+- **Two ways to search**
+  - **Describe a style** (e.g. "cozy bedroom, beige tones, warm light"). With an optional AI key, your description is turned into several varied searches for better results.
+  - **Paste a Pinterest link** (`pinterest.com/...` or `pin.it/...`).
+- **Preview and select**: browse the results in a grid, zoom on any image, then select all, none, or invert the selection.
+- **Choose how many images** you want (1 to 1000).
+- **Clean downloads**: duplicates are skipped, advertising pins are ignored, and images are saved in the best quality available.
+- **Organized folders**: every download goes into a new folder (`1st`, `2nd`, `3rd`...). Old folders are never deleted.
+- **Pinterest session manager** built in (log in, test, import, delete).
+- **Automatic updates** from GitHub Releases.
 
-### Pinterest Downloader
+## Installation
 
-The downloader retrieves images associated with the Pinterest link provided by the user.
+1. Go to the [Releases](https://github.com/realqor/Pinterest-Auto-Downloader-v1/releases) page.
+2. Download **Pinterest-Menu.exe**.
+3. Put it in a folder where you can write files (Desktop, Documents...), **not** in `Program Files`.
+4. Run it. No installation is required.
 
-When launched, it asks for:
+**Requirement:** Microsoft Edge or Google Chrome must be installed on your PC.
 
-1. The Pinterest link to process.
-2. The desired number of images.
-
-The retrieved images are automatically saved in a new folder. Folders are numbered sequentially to keep each download organized and separate.
-
-The program also avoids saving duplicate images and skips detected advertising content on the page.
-
-The actual number of images downloaded may vary depending on the available content, Pinterest restrictions, and the session status.
-
-### Pinterest Session Manager
-
-The session manager allows users to create and manage the Pinterest session used by the downloader.
-
-It provides the following features:
-
-- **Connect to Pinterest** in a browser window.
-- **Save the session** so the downloader can reuse it.
-- **Check the session file status** without displaying sensitive cookie values.
-- **Test the session** by opening Pinterest with it.
-- **Renew the session** if it is no longer valid.
-- **Delete the session** when the user no longer wishes to keep it.
-
-The session manager does not ask for the password in the terminal. The login process takes place directly on the Pinterest website in the browser.
+> Some antivirus programs may flag packaged `.exe` files by mistake. This is a common false positive with this kind of program.
 
 ## Usage
 
-### 1. Set Up Your Session
+### 1. Log in to Pinterest (recommended)
 
-Open Pinterest Session Manager and select the login option.
+Without an account, Pinterest only shows a limited number of images (around 25). To get more:
 
-A Pinterest browser window will open. Log in to your account, then return to the session manager and confirm that you want to save the session.
+1. Open the **Session** tab and click **Log in / renew**.
+2. A browser window opens on Pinterest. Log in normally.
+3. Come back to Pinterest Menu and click **I'm done**.
 
-The session will then be stored locally in a file named `pinterest_session.json`.
+Your session is saved locally in `pinterest_session.json`. Your password is never asked for or stored by the program.
 
-### 2. Download Images
+### 2. Search
 
-Open Pinterest Downloader.
+1. Open the **Search** tab.
+2. Choose **Describe a style** or **Paste a link**.
+3. Pick the number of images and click **Search**.
+4. Select the images you want and click **Download**.
 
-Enter the Pinterest link you want to process, then specify the number of images to download. The program will start retrieving the images and save them in a dedicated folder.
+The number of images found depends on what Pinterest makes available, its restrictions, and your session status.
 
-If a valid session is available, the downloader will automatically load it.
+### 3. Settings
 
-### 3. Manage an Existing Session
+- **AI search (optional)**: add an Anthropic API key to improve searches by description. Without a key, your description is searched as it is.
+- **Show the browser** during searches (useful if Pinterest blocks or asks for a check).
+- **Output folder**: open the folder where your downloads are saved.
+- **Updates**: check for updates manually or turn off the check at startup.
 
-You can open Pinterest Session Manager at any time to check the session file, test the connection, renew the session, or delete it.
+## Updates
 
-If Pinterest asks you to log in again, simply use the session renewal feature and restart the download.
+When a new version is published on GitHub, Pinterest Menu shows a banner with a **Update** button. One click downloads the new version, installs it and restarts the program.
 
-## How the Two Programs Work Together
+- Updates are only downloaded from GitHub.
+- If an update fails, your current version keeps working.
+- If you have an older version without the updater, download the latest release once. After that, updates are automatic.
 
-Both programs use the same `pinterest_session.json` file.
+## Files created next to the program
 
-For session sharing to work, both executables must be placed in the same folder as the session file.
-
-The session is stored on the user's computer and is not intended to be shared.
+| File / folder | Purpose |
+| --- | --- |
+| `pinterest_session.json` | Your saved Pinterest session (**confidential**) |
+| `anthropic_api_key.txt` | Your AI key, if you added one (**confidential**) |
+| `pinterest_studio.json` | Your settings |
+| `1st`, `2nd`, `3rd`... | Your downloaded images |
 
 ## Security and Privacy
 
-The `pinterest_session.json` file contains session information that may allow access to the user's Pinterest account.
+The session file and the API key file give access to your accounts and must be treated as private.
 
-**It must be treated as a confidential file.**
+- Never share these files, send them to someone, or upload them to a public repository.
+- If you use Git, add them to your `.gitignore`:
 
-- Never share this file.
-- Never publish it online or upload it to a public repository.
-- Never send it to another person.
-- Keep it in a private location.
-- Delete it when you no longer want to keep the session on your computer.
+  ```
+  pinterest_session.json
+  anthropic_api_key.txt
+  ```
 
-The session manager only displays general information about the file and does not reveal cookie values.
+- The API key is stored as plain text on your computer. Delete it from the Settings tab if you no longer want it saved.
+- Delete the session from the **Session** tab when you no longer want to keep it.
+
+Everything runs locally on your computer. The program only contacts Pinterest, GitHub (for updates) and, if you added a key, the Anthropic API (for AI search).
+
+## Running from source (advanced)
+
+```
+pip install playwright
+python -m playwright install chromium
+python Pinterest-Menu.py
+```
+
+To build the `.exe`:
+
+```
+pip install pyinstaller
+pyinstaller --onefile --noconsole --clean --name Pinterest-Menu --collect-all playwright Pinterest-Menu.py
+```
 
 ## Important Information
 
-- A Pinterest session may expire or become invalid. You may then need to log in again.
-- The program's functionality depends on Pinterest and may be affected if Pinterest changes its interface or login mechanisms.
-- Some content may be unavailable, private, or subject to restrictions.
-- The number of images downloaded depends on the images accessible on the page.
-- Use of this tool must comply with Pinterest's Terms of Service, as well as copyright laws and the rights of content creators.
-
----
-
-**Pinterest Downloader** — Pinterest image downloading and local session management.
+- A Pinterest session may expire. If so, renew it from the **Session** tab.
+- The tool depends on Pinterest and may stop working if Pinterest changes its website.
+- Some content may be private, unavailable or restricted.
+- Use this tool in accordance with Pinterest's Terms of Service, copyright laws and the rights of content creators.
