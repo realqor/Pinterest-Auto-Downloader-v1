@@ -89,21 +89,6 @@ The session file and the API key file give access to your accounts and must be t
 
 Everything runs locally on your computer. The program only contacts Pinterest, GitHub (for updates) and, if you added a key, the Anthropic API (for AI search).
 
-## Running from source (advanced)
-
-```
-pip install playwright
-python -m playwright install chromium
-python Pinterest-Menu.py
-```
-
-To build the `.exe`:
-
-```
-pip install pyinstaller
-pyinstaller --onefile --noconsole --clean --name Pinterest-Menu --collect-all playwright Pinterest-Menu.py
-```
-
 ## Important Information
 
 - A Pinterest session may expire. If so, renew it from the **Session** tab.
